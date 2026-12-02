@@ -1,0 +1,37 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+
+# Local data and generated experiment artifacts
+data/
+manifests/
+predictions/
+outputs/
+artifacts/
+runs/
+*.jsonl
+*.csv
+*.joblib
+*.npz
+
+# Model weights and caches
+*.bin
+*.ckpt
+*.onnx
+*.pt
+*.pth
+*.safetensors
+models/
+checkpoints/
+.cache/
+hf_cache/
+torch_cache/
+
+# Keep the single checked-in result summary
+!results/
+results/*
+!results/final_results.json

@@ -1,0 +1,12 @@
+numpy
+Pillow
+psutil
+joblib
+scikit-learn
+torch
+transformers
+accelerate
+huggingface_hub
+safetensors
+tokenizers
+easyocr

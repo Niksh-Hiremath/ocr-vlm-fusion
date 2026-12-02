@@ -1,0 +1,150 @@
+{
+  "project": "Indic OCR-VLM fusion",
+  "evaluation": {
+    "dataset": "Bharat Scene Text Dataset recognition word crops",
+    "languages": [
+      "assamese",
+      "bengali",
+      "english",
+      "gujarati",
+      "hindi",
+      "kannada",
+      "malayalam",
+      "marathi",
+      "odia",
+      "punjabi",
+      "tamil",
+      "telugu"
+    ],
+    "normalization": "Unicode NFC followed by whitespace normalization",
+    "metrics": {
+      "word_match": "case-sensitive exact match for one word per crop",
+      "crr": "pooled character recognition rate, 1 - total edits / reference characters",
+      "call_rate": "fraction of holdout crops sent to Qwen3-VL"
+    }
+  },
+  "holdout": {
+    "fixed_voting": [
+      {
+        "system": "IndicPhotoOCR",
+        "word_match": 0.5167,
+        "crr": 0.7073,
+        "qwen_call_rate": 0.0
+      },
+      {
+        "system": "Qwen3-VL image-only",
+        "word_match": 0.4667,
+        "crr": 0.6769,
+        "qwen_call_rate": 1.0
+      },
+      {
+        "system": "Tesseract",
+        "word_match": 0.1100,
+        "crr": 0.1475,
+        "qwen_call_rate": 0.0
+      },
+      {
+        "system": "EasyOCR",
+        "word_match": 0.1467,
+        "crr": 0.3282,
+        "qwen_call_rate": 0.0
+      },
+      {
+        "system": "Hard vote, four readers",
+        "word_match": 0.5467,
+        "crr": 0.7274,
+        "qwen_call_rate": 1.0
+      },
+      {
+        "system": "Reliability vote, four readers",
+        "word_match": 0.5450,
+        "crr": 0.7247,
+        "qwen_call_rate": 1.0
+      },
+      {
+        "system": "Confidence vote, four readers",
+        "word_match": 0.5500,
+        "crr": 0.7332,
+        "qwen_call_rate": 1.0
+      },
+      {
+        "system": "Edit consensus, four readers",
+        "word_match": 0.5517,
+        "crr": 0.7330,
+        "qwen_call_rate": 1.0
+      }
+    ],
+    "learned_ocr_selection": [
+      {
+        "system": "Logistic OCR candidate selector",
+        "word_match": 0.5333,
+        "crr": 0.7187,
+        "qwen_call_rate": 0.0
+      },
+      {
+        "system": "Boosted-stump OCR candidate selector",
+        "word_match": 0.5317,
+        "crr": 0.7189,
+        "qwen_call_rate": 0.0
+      },
+      {
+        "system": "Frozen Gemma embedding medoid",
+        "word_match": 0.3700,
+        "crr": 0.5804,
+        "qwen_call_rate": 0.0
+      },
+      {
+        "system": "Trained Gemma embedding selector",
+        "word_match": 0.5183,
+        "crr": 0.7077,
+        "qwen_call_rate": 0.0
+      }
+    ],
+    "frozen_rich_context_qwen": [
+      {
+        "development_budget": 0.10,
+        "word_match": 0.5500,
+        "crr": 0.7572,
+        "qwen_call_rate": 0.1717,
+        "helped": 44,
+        "hurt": 6
+      },
+      {
+        "development_budget": 0.25,
+        "word_match": 0.5617,
+        "crr": 0.7689,
+        "qwen_call_rate": 0.3183,
+        "helped": 67,
+        "hurt": 13
+      },
+      {
+        "development_budget": 0.50,
+        "word_match": 0.5850,
+        "crr": 0.7822,
+        "qwen_call_rate": 0.8067,
+        "helped": 110,
+        "hurt": 39
+      }
+    ],
+    "frozen_confidence_gate": [
+      {
+        "policy": "All low OCR confidence",
+        "development_budget": 0.25,
+        "word_match": 0.5517,
+        "crr": 0.7301,
+        "qwen_call_rate": 0.2583,
+        "helped": 41,
+        "hurt": 21
+      },
+      {
+        "policy": "Learned VLM gain gate",
+        "development_budget": 0.10,
+        "word_match": 0.5450,
+        "crr": 0.7223,
+        "qwen_call_rate": 0.0917,
+        "helped": 23,
+        "hurt": 6
+      }
+    ]
+  }
+}
